@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Station // Weather Readout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="scanline"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◎</span>
+      <span class="brand-text">STATION<span class="brand-sub">/readout</span></span>
+    </div>
+    <div class="clock" id="clock">--:--:--</div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Search / tuner -->
+    <form class="tuner" id="searchForm" autocomplete="off">
+      <span class="tuner-label">LOCATE</span>
+      <input type="text" id="cityInput" placeholder="Enter a city…" />
+      <button type="submit" class="tuner-btn">
+        <span>Scan</span>
+      </button>
+    </form>
+    <div id="suggestions" class="suggestions hidden"></div>
+
+    <p class="status-line" id="statusLine">Awaiting input — try “Hyderabad” or “London”.</p>
+
+    <!-- Loading -->
+    <div id="loading" class="loading hidden">
+      <div class="dial"></div>
+      <span>Acquiring signal…</span>
+    </div>
+
+    <!-- Main readout -->
+    <section id="readout" class="readout hidden">
+
+      <div class="panel panel-main">
+        <div class="panel-header">
+          <div>
+            <h1 id="cityName">—</h1>
+            <p id="cityMeta">—</p>
+          </div>
+          <div class="condition-icon" id="conditionIcon" aria-hidden="true"></div>
+        </div>
+
+        <div class="temp-block">
+          <span class="temp-value" id="tempValue">--</span>
+          <span class="temp-unit">°C</span>
+          <div class="temp-side">
+            <p id="conditionText">—</p>
+            <p class="feels-like">Feels like <span id="feelsLike">--°</span></p>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat">
+            <span class="stat-label">Humidity</span>
+            <span class="stat-value" id="statHumidity">--%</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Wind</span>
+            <span class="stat-value" id="statWind">-- km/h</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Pressure</span>
+            <span class="stat-value" id="statPressure">-- hPa</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Visibility</span>
+            <span class="stat-value" id="statVisibility">-- km</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">UV Index</span>
+            <span class="stat-value" id="statUv">--</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Precip.</span>
+            <span class="stat-value" id="statPrecip">-- mm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-compass">
+        <span class="panel-title">Wind Bearing</span>
+        <div class="compass">
+          <div class="compass-face">
+            <span class="compass-n">N</span>
+            <span class="compass-e">E</span>
+            <span class="compass-s">S</span>
+            <span class="compass-w">W</span>
+            <div class="compass-needle" id="compassNeedle"></div>
+          </div>
+          <span class="compass-reading" id="compassReading">-- °</span>
+        </div>
+      </div>
+
+      <div class="panel panel-sun">
+        <span class="panel-title">Sun Cycle</span>
+        <div class="sun-track">
+          <div class="sun-arc"></div>
+          <div class="sun-dot" id="sunDot"></div>
+        </div>
+        <div class="sun-times">
+          <div><span class="sun-label">Rise</span><span id="sunrise">--:--</span></div>
+          <div><span class="sun-label">Set</span><span id="sunset">--:--</span></div>
+        </div>
+      </div>
+
+      <div class="panel panel-hourly">
+        <span class="panel-title">Next 24 Hours</span>
+        <div class="hourly-row" id="hourlyRow"></div>
+      </div>
+
+      <div class="panel panel-daily">
+        <span class="panel-title">7-Day Outlook</span>
+        <div class="daily-list" id="dailyList"></div>
+      </div>
+
+    </section>
+
+    <div id="errorBox" class="error-box hidden">
+      <span class="error-icon">⚠</span>
+      <p id="errorText">Location not found.</p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <span>Data — Open-Meteo</span>
+    <span id="lastUpdated"></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
